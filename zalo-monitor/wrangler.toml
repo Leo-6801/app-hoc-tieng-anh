@@ -1,0 +1,20 @@
+name = "zalo-monitor"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+# Cơ sở dữ liệu D1 — tạo bằng: wrangler d1 create zalo-monitor
+# rồi dán database_id nhận được vào dòng dưới.
+[[d1_databases]]
+binding = "DB"
+database_name = "zalo-monitor"
+database_id = "DIEN_DATABASE_ID_VAO_DAY"
+
+# Kho ảnh R2 — tạo bằng: wrangler r2 bucket create zalo-monitor-images
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "zalo-monitor-images"
+
+# Các biến bí mật KHÔNG đặt ở đây. Đặt bằng lệnh (xem README):
+#   wrangler secret put OWNER_PASSWORD   -> mật khẩu đăng nhập dashboard
+#   wrangler secret put INGEST_TOKEN     -> mã để app Android gửi dữ liệu
+#   wrangler secret put SESSION_SECRET   -> chuỗi ngẫu nhiên ký cookie đăng nhập
