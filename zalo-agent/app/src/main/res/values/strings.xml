@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zalo Agent</string>
+    <string name="notif_service_label">Nghe thông báo Zalo (giám sát máy công ty)</string>
+    <string name="a11y_service_label">Đọc hội thoại Zalo (giám sát máy công ty)</string>
+    <string name="a11y_desc">Đọc nội dung hội thoại Zalo đang mở để đồng bộ về hệ thống quản lý nội bộ của công ty. Chỉ dùng trên máy công ty, nhân viên đã được thông báo.</string>
+</resources>
