@@ -5,15 +5,16 @@ Kích thước máy dùng để dựng: 257,75 × 189,11 × 6,29 mm (số chính
 ## Các file trong thư mục `stl/`
 | File | Là gì | Đặt khi in |
 |---|---|---|
-| `1_op_lung_nguyen_khoi.stl` | Tấm lưng + 4 góc (có trục nắp camera), in một lần (262,5 × 193,8 mm) | Mặt ngoài úp xuống bàn |
-| `1a_…nua_trai.stl` + `1b_…nua_phai.stl` | Tấm lưng cắt đôi có mộng đuôi én cho máy bàn 220 mm, dán keo 502 (trục nắp nằm ở nửa phải) | Như trên |
+| `1_op_lung_nguyen_khoi.stl` | Tấm lưng + 4 góc, in một lần (262,5 × 193,8 mm). Mặt sau phẳng hoàn toàn | Mặt sau nằm sẵn trên bàn in |
+| `1a_…nua_trai.stl` + `1b_…nua_phai.stl` | Tấm lưng cắt đôi có mộng đuôi én cho máy bàn 220 mm, dán keo 502 | Như trên |
 | `2_khung_gia_do.stl` | Khung giá đỡ | Đã xoay sẵn |
 | `3_chan_do.stl` | Chân đỡ | Đã xoay sẵn |
 | `4_nap_che_cam.stl` | Nắp xoay che camera | Mặt phẳng úp xuống, núm gạt hướng lên |
-| `5_chot_nap_cam.stl` | Chốt giữ nắp (ấn vào trục) | Mặt đĩa úp xuống |
+| `5_truc_nap_cam.stl` | Trục xoay của nắp (mảnh rời) | Mũ trục úp xuống, thân hướng lên |
+| `6_chot_nap_cam.stl` | Chốt giữ nắp (ấn vào trục) | Mặt đĩa úp xuống |
 | `xem_truoc_…stl` | Chỉ để xem bản lắp ráp, không in | – |
 
-Không file nào cần support.
+Không file nào cần support: mọi file đều đã đặt sẵn mặt phẳng xuống bàn in.
 
 ## Gợi ý in
 - Nhựa **PETG** (dẻo, bẻ nhẹ lắp máy không gãy góc). Lớp 0,2 mm, 3–4 lớp thành, đặc 30–40 %.
@@ -23,9 +24,10 @@ Không file nào cần support.
 **Giá đỡ:** đặt chân đỡ vào khung, luồn đoạn nhựa 1,75 mm xuyên qua lỗ. Thả cụm khung vào ô trống của tấm lưng từ phía trong; lắp máy vào là máy giữ cụm khung không rơi.
 
 **Nắp che camera:**
-1. Tra lỗ trục của nắp (`4`) vào trục tròn trên mặt lưng, cạnh lỗ camera.
-2. Ấn chốt (`5`) vào lỗ giữa trục cho tới khi đĩa chốt ép nhẹ lên nắp. Chốt ấn càng sâu thì nắp xoay càng cứng; chỉnh sao cho gạt vừa tay mà không tự tụt.
-3. Gạt nắp qua tâm camera là **che**, gạt xuống (xoay ~150°) là **mở**. Dùng núm nhỏ ở mép nắp để gạt.
+1. Cắm trục (`5`) qua lỗ nhỏ cạnh lỗ camera, **từ phía trong** tấm lưng ra ngoài. Mũ trục nằm chìm trong hốc, khi lắp máy vào thì máy đè giữ trục lại.
+2. Tra lỗ của nắp (`4`) vào thân trục đang nhô ra ở mặt sau.
+3. Ấn chốt (`6`) vào lỗ giữa trục cho tới khi đĩa chốt ép nhẹ lên nắp. Chốt ấn càng sâu thì nắp xoay càng cứng; chỉnh sao cho gạt vừa tay mà không tự tụt.
+4. Gạt nắp qua tâm camera là **che**, gạt xuống (xoay ~150°) là **mở**. Dùng núm nhỏ ở mép nắp để gạt.
 
 Nắp che và chốt nhô khỏi mặt lưng khoảng 4,4 mm.
 

@@ -40,12 +40,13 @@ CAM_COVER = True
 CV_T = 1.8          # độ dày nắp che
 CV_GAP = 0.6        # khe hở nắp che với mặt lưng (chỗ nắp xoay)
 CV_OVER = 3.0       # nắp che rộng hơn lỗ camera mỗi bên bao nhiêu
-CV_ARM = 24.0       # khoảng cách từ trục xoay tới tâm camera
+CV_ARM = 27.0       # khoảng cách từ trục xoay tới tâm camera
 CV_OPEN_ANGLE = -150.0   # xoay bao nhiêu độ thì mở hẳn camera
 CV_HOLE_R = 2.85    # lỗ trục trên nắp (xoay lỏng)
 CV_HUB_R = 6.5      # bán kính bầu che quanh trục
 CV_NUB_R = 3.0      # núm gạt bằng ngón tay
-POST_R = 2.6        # trục xoay gắn liền mặt lưng
+POST_R = 2.6        # trục xoay (mảnh rời, cắm từ phía trong ra)
+POST_HEAD_R = 5.0   # mũ trục, nằm chìm trong mặt trong của tấm lưng
 POST_HOLE_R = 1.1   # lỗ giữa trục để cắm chốt nắp
 CAP_R = 4.2         # mũ chốt giữ nắp
 CAP_T = 1.2         # độ dày mũ chốt
@@ -126,10 +127,11 @@ CAP_TOP, CAP_BOT = POST_BOT, POST_BOT - CAP_T
 CV_DISC_R = CAM_D / 2 + CV_OVER
 
 
-def build_cam_post():
-    post = cyl_z(PIV_X, PIV_Y, POST_BOT, 1.0, POST_R)
-    hole = cyl_z(PIV_X, PIV_Y, POST_BOT - 0.1, -0.3, POST_HOLE_R, 48)
-    return post, hole
+def build_cam_pin():
+    """Trục xoay rời: mũ nằm chìm ở mặt trong tấm lưng (máy đè lên giữ lại), thân xuyên ra ngoài."""
+    pin = cyl_z(PIV_X, PIV_Y, PLATE_T - 1.0, PLATE_T, POST_HEAD_R)
+    pin += cyl_z(PIV_X, PIV_Y, POST_BOT, PLATE_T - 1.0, POST_R)
+    return pin - cyl_z(PIV_X, PIV_Y, POST_BOT - 0.1, -0.3, POST_HOLE_R, 48)
 
 
 def build_cam_cover():
@@ -163,8 +165,8 @@ def build_shell():
                  PLATE_T - FL_T - 0.05, PLATE_T + 1)
     shell = shell - cam - window - recess
     if CAM_COVER:
-        post, hole = build_cam_post()
-        shell = (shell + post) - cam - hole
+        shell -= cyl_z(PIV_X, PIV_Y, -1, PLATE_T + 1, POST_R + 0.15, 48)                  # lỗ cho trục
+        shell -= cyl_z(PIV_X, PIV_Y, PLATE_T - 1.05, PLATE_T + 1, POST_HEAD_R + 0.2)      # hốc chìm cho mũ trục
     return shell
 
 
@@ -232,8 +234,11 @@ if __name__ == "__main__":
     if CAM_COVER:
         cover, cap = build_cam_cover(), build_cam_cap()
         print(f"Nắp che camera: nhô khỏi mặt lưng {-(CAP_BOT):.1f} mm, xoay {abs(CV_OPEN_ANGLE):.0f}° để mở\n")
-        save(cover.rotate([180, 0, 0]).translate([0, 0, -ZC1]), "4_nap_che_cam.stl")
-        save(cap.translate([0, 0, -CAP_BOT]), "5_chot_nap_cam.stl")
+        save(cover.rotate([180, 0, 0]).translate([0, 0, ZC1]), "4_nap_che_cam.stl")
+        pin = build_cam_pin()
+        save(pin.rotate([180, 0, 0]).translate([0, 0, PLATE_T]), "5_truc_nap_cam.stl")
+        save(cap.translate([0, 0, -CAP_BOT]), "6_chot_nap_cam.stl")
+        print(f"  trục vs vỏ: {(shell ^ pin).volume():.2f} mm3, trục vs nắp: {(cover ^ pin).volume():.2f}, chốt vs trục: {(cap ^ pin).volume():.2f}")
 
     # bản lắp ráp để xem trước
     gap_asm = shell + frame + flap + (cover if cover else Manifold())
