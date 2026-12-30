@@ -21,10 +21,10 @@ CAM_X_OFFSET = 0.0  # tâm camera lệch khỏi giữa máy (+ là sang phải k
 # ───────────── THAM SỐ ỐP ─────────────
 CLEAR = 0.35        # khe hở giữa máy và ốp (mỗi bên)
 PLATE_T = 2.0       # độ dày tấm lưng
-WALL_T = 2.0        # độ dày thành góc
-CORNER_L = 24.0     # mỗi góc ôm dọc cạnh bao nhiêu mm
-LIP_IN = 1.0        # gờ giữ máy nhô vào mặt trước
-LIP_FLAT = 0.6      # phần gờ phẳng phía trên
+WALL_T = 1.2        # độ dày thành góc
+CORNER_L = 15.0     # mỗi góc ôm dọc cạnh bao nhiêu mm
+LIP_IN = 0.8        # gờ giữ máy nhô vào mặt trước
+LIP_FLAT = 0.4      # phần gờ phẳng phía trên
 
 # ───────────── THAM SỐ GIÁ ĐỠ ─────────────
 STAND_W = 70.0      # bề ngang chân đỡ
