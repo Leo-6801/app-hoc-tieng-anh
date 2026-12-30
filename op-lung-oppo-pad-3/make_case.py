@@ -35,6 +35,22 @@ STAND_FROM_BOTTOM = 8.0  # mép dưới cụm giá đỡ cách mép dưới máy
 PIN_D = 1.75        # chốt bản lề = một đoạn nhựa in 1.75 mm
 GAP = 0.4           # khe hở các chi tiết chuyển động
 
+# ───────────── THAM SỐ NẮP CHE CAMERA (xoay qua là che, xoay lại là mở) ─────────────
+CAM_COVER = True
+CV_T = 1.8          # độ dày nắp che
+CV_GAP = 0.6        # khe hở nắp che với mặt lưng (chỗ nắp xoay)
+CV_OVER = 3.0       # nắp che rộng hơn lỗ camera mỗi bên bao nhiêu
+CV_ARM = 24.0       # khoảng cách từ trục xoay tới tâm camera
+CV_OPEN_ANGLE = -150.0   # xoay bao nhiêu độ thì mở hẳn camera
+CV_HOLE_R = 2.85    # lỗ trục trên nắp (xoay lỏng)
+CV_HUB_R = 6.5      # bán kính bầu che quanh trục
+CV_NUB_R = 3.0      # núm gạt bằng ngón tay
+POST_R = 2.6        # trục xoay gắn liền mặt lưng
+POST_HOLE_R = 1.1   # lỗ giữa trục để cắm chốt nắp
+CAP_R = 4.2         # mũ chốt giữ nắp
+CAP_T = 1.2         # độ dày mũ chốt
+CAP_PEG_R = 1.0     # chân chốt cắm vào trục (ấn chặt)
+
 SEG = 96
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stl")
 
@@ -99,6 +115,36 @@ HB = -(Z_AX - BAR_R)                        # cụm giá đỡ nhô ra khỏi m�
 Y_AX = MY0 + END_W + 0.5 + STAND_L
 body2d = rrect(MW, ML, 3.0, MX0, MY0)
 
+# nắp che camera: toạ độ & tầng z (mặt ngoài z=0, nhô ra là z âm)
+CAM_X = PW / 2 + CAM_X_OFFSET
+CAM_Y = PH - CLEAR - CAM_FROM_TOP
+PIV_X, PIV_Y = CAM_X - CV_ARM, CAM_Y
+ZC1 = -CV_GAP                 # mặt nắp phía trong (gần lưng)
+ZC0 = -(CV_GAP + CV_T)        # mặt nắp phía ngoài
+POST_BOT = ZC0 - 0.8         # đáy trục xoay
+CAP_TOP, CAP_BOT = POST_BOT, POST_BOT - CAP_T
+CV_DISC_R = CAM_D / 2 + CV_OVER
+
+
+def build_cam_post():
+    post = cyl_z(PIV_X, PIV_Y, POST_BOT, 1.0, POST_R)
+    hole = cyl_z(PIV_X, PIV_Y, POST_BOT - 0.1, -0.3, POST_HOLE_R, 48)
+    return post, hole
+
+
+def build_cam_cover():
+    disc = CrossSection.circle(CV_DISC_R, SEG).translate([CAM_X, CAM_Y])
+    hub = CrossSection.circle(CV_HUB_R, SEG).translate([PIV_X, PIV_Y])
+    arm = rect(PIV_X, CAM_Y - 5, CAM_X, CAM_Y + 5)
+    cov2d = (disc + hub + arm) - CrossSection.circle(CV_HOLE_R, 48).translate([PIV_X, PIV_Y])
+    cover = ext(cov2d, ZC0, ZC1)
+    cover += cyl_z(CAM_X + CV_DISC_R - 5, CAM_Y, ZC0 - 1.6, ZC1, CV_NUB_R)   # núm gạt
+    return cover
+
+
+def build_cam_cap():
+    return cyl_z(PIV_X, PIV_Y, CAP_BOT, CAP_TOP, CAP_R) + cyl_z(PIV_X, PIV_Y, CAP_TOP, -1.3, CAP_PEG_R, 48)
+
 
 def build_shell():
     plate = ext(pocket + (outer ^ corners), 0, PLATE_T)
@@ -115,7 +161,11 @@ def build_shell():
     window = ext(body2d.offset(0.2, JoinType.Round, 2.0, SEG), -1, PLATE_T + 1)
     recess = ext(body2d.offset(FLANGE + 0.2, JoinType.Round, 2.0, SEG),
                  PLATE_T - FL_T - 0.05, PLATE_T + 1)
-    return shell - cam - window - recess
+    shell = shell - cam - window - recess
+    if CAM_COVER:
+        post, hole = build_cam_post()
+        shell = (shell + post) - cam - hole
+    return shell
 
 
 def build_frame():
@@ -177,7 +227,24 @@ if __name__ == "__main__":
     # khung và chân đỡ lật/đặt về tư thế in (mặt phẳng nằm trên bàn in)
     save(frame.rotate([180, 0, 0]).translate([0, 0, PLATE_T]), "2_khung_gia_do.stl")
     save(flap.translate([0, 0, HB]), "3_chan_do.stl")
+
+    cover = cap = None
+    if CAM_COVER:
+        cover, cap = build_cam_cover(), build_cam_cap()
+        print(f"Nắp che camera: nhô khỏi mặt lưng {-(CAP_BOT):.1f} mm, xoay {abs(CV_OPEN_ANGLE):.0f}° để mở\n")
+        save(cover.rotate([180, 0, 0]).translate([0, 0, -ZC1]), "4_nap_che_cam.stl")
+        save(cap.translate([0, 0, -CAP_BOT]), "5_chot_nap_cam.stl")
+
     # bản lắp ráp để xem trước
-    save(shell + frame + flap, "xem_truoc_lap_rap_gap.stl")
+    gap_asm = shell + frame + flap + (cover if cover else Manifold())
+    save(gap_asm, "xem_truoc_lap_rap_gap.stl")
     opened = (flap.translate([0, -Y_AX, -Z_AX]).rotate([STAND_ANGLE, 0, 0]).translate([0, Y_AX, Z_AX]))
-    save(shell + frame + opened, "xem_truoc_lap_rap_mo.stl")
+    save(shell + frame + opened + (cover if cover else Manifold()), "xem_truoc_lap_rap_mo.stl")
+    if CAM_COVER:
+        cover_open = cover.translate([-PIV_X, -PIV_Y, 0]).rotate([0, 0, CV_OPEN_ANGLE]).translate([PIV_X, PIV_Y, 0])
+        # kiểm tra va chạm nắp che với vỏ ở các góc xoay
+        for ag in (0, -40, -90, -120, CV_OPEN_ANGLE):
+            c = cover.translate([-PIV_X, -PIV_Y, 0]).rotate([0, 0, ag]).translate([PIV_X, PIV_Y, 0])
+            print(f"  nắp xoay {ag:6.0f}° – va chạm vỏ: {(shell ^ c).volume():.2f} mm3")
+        save(shell + cover, "xem_truoc_cam_che.stl")
+        save(shell + cover_open, "xem_truoc_cam_mo.stl")
