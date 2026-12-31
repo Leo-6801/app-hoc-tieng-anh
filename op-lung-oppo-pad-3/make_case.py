@@ -25,6 +25,10 @@ WALL_T = 1.2        # độ dày thành góc
 CORNER_L = 15.0     # mỗi góc ôm dọc cạnh bao nhiêu mm
 LIP_IN = 0.8        # gờ giữ máy nhô vào mặt trước
 LIP_FLAT = 0.4      # phần gờ phẳng phía trên
+BOT_CLIP_Y0 = 4.0   # 2 ngàm dưới bắt đầu cách mép dưới máy bao nhiêu (cạnh dưới để trống cho bàn phím)
+BOT_CLIP_L = 24.0   # chiều dài 2 ngàm dưới, chạy dọc 2 cạnh bên
+BOT_CUT = 2.0       # tấm lưng lùi vào so với mép dưới máy
+BOT_BEVEL = 1.0     # vát mỏng mép dưới tấm lưng
 
 # ───────────── THAM SỐ GIÁ ĐỠ ─────────────
 STAND_W = 70.0      # bề ngang chân đỡ
@@ -99,7 +103,8 @@ PW, PH, PR = TAB_W + 2 * CLEAR, TAB_H + 2 * CLEAR, TAB_R + CLEAR
 pocket = rrect(PW, PH, PR)
 outer = pocket.offset(WALL_T, JoinType.Round, 2.0, SEG)
 t, L = WALL_T + 1, CORNER_L
-corners = (rect(-t, -t, L, L) + rect(PW - L, -t, PW + t, L)
+_y0, _y1 = CLEAR + BOT_CLIP_Y0, CLEAR + BOT_CLIP_Y0 + BOT_CLIP_L
+corners = (rect(-t, _y0, 6.0, _y1) + rect(PW - 6.0, _y0, PW + t, _y1)
            + rect(-t, PH - L, L, PH + t) + rect(PW - L, PH - L, PW + t, PH + t))
 
 # cụm giá đỡ
@@ -164,6 +169,11 @@ def build_shell():
     recess = ext(body2d.offset(FLANGE + 0.2, JoinType.Round, 2.0, SEG),
                  PLATE_T - FL_T - 0.05, PLATE_T + 1)
     shell = shell - cam - window - recess
+    yc = CLEAR + BOT_CUT                                # cạnh dưới: lùi tấm lưng + vát mỏng 45°
+    shell -= box(-10, -10, -1, PW + 10, yc, 30)
+    n = int(round(BOT_BEVEL / 0.2))
+    for i in range(n):
+        shell -= box(-10, -10, 0.2 * i - (1 if i == 0 else 0), PW + 10, yc + BOT_BEVEL - 0.2 * i, 0.2 * (i + 1))
     if CAM_COVER:
         shell -= cyl_z(PIV_X, PIV_Y, -1, PLATE_T + 1, POST_R + 0.15, 48)                  # lỗ cho trục
         shell -= cyl_z(PIV_X, PIV_Y, PLATE_T - 1.05, PLATE_T + 1, POST_HEAD_R + 0.2)      # hốc chìm cho mũ trục
