@@ -14,8 +14,8 @@ TAB_W = 257.75      # chiều dài máy (cạnh dài)            – số chính
 TAB_H = 189.11      # chiều rộng máy (cạnh ngắn)          – số chính thức của OPPO
 TAB_T = 6.29        # độ dày máy                          – số chính thức của OPPO
 TAB_R = 12.0        # bán kính bo góc máy                 – ƯỚC LƯỢNG, cần đo
-CAM_D = 40.0        # đường kính lỗ camera (đã cộng dư)   – ƯỚC LƯỢNG, cần đo
-CAM_FROM_TOP = 25.0 # tâm camera cách mép trên            – ƯỚC LƯỢNG, cần đo
+CAM_D = 30.0        # đường kính lỗ camera (đã cộng dư)   – ƯỚC LƯỢNG, cần đo
+CAM_FROM_TOP = 29.0 # tâm camera cách mép trên            – ƯỚC LƯỢNG, cần đo
 CAM_X_OFFSET = 0.0  # tâm camera lệch khỏi giữa máy (+ là sang phải khi nhìn từ lưng)
 
 # ───────────── THAM SỐ ỐP ─────────────
