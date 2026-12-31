@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phi Long - Chúc Xuân 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e3121b;--red2:#b5040c;--gold:#ffd66e;--gold2:#f5b82e;--cream:#fff3d6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--red)}
+.poster{position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:radial-gradient(ellipse 75% 55% at 50% 42%,#ff3b2f 0%,#e3121b 45%,#b5040c 100%);
+  font-family:'Be Vietnam Pro',sans-serif;color:var(--cream)}
+.pattern{position:absolute;inset:0;opacity:.09}
+.frame{position:absolute;inset:34px;border:2px solid rgba(255,214,110,.75);border-radius:6px}
+.frame2{position:absolute;inset:46px;border:1px solid rgba(255,214,110,.45);border-radius:4px}
+.deco{position:absolute;inset:0}
+.content{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{margin-top:104px;width:190px;filter:drop-shadow(0 4px 10px rgba(90,0,0,.45))}
+.script{margin-top:26px;font-family:'Dancing Script',cursive;font-size:86px;line-height:1;color:var(--gold);
+  text-shadow:0 3px 0 #9c0309,0 8px 24px rgba(80,0,0,.4)}
+.big{margin-top:6px;font-family:'Playfair Display',serif;font-weight:900;font-size:92px;letter-spacing:6px;line-height:1.05;
+  background:linear-gradient(180deg,#fff6d2 0%,#ffd66e 45%,#e9a21c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #8f0208) drop-shadow(0 10px 22px rgba(70,0,0,.45))}
+.year{margin-top:-4px;font-family:'Playfair Display',serif;font-weight:900;font-size:250px;line-height:1;letter-spacing:4px;
+  background:linear-gradient(180deg,#fffbe6 0%,#ffe08a 35%,#f5b82e 70%,#d98c0f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 0 #8f0208) drop-shadow(0 18px 34px rgba(60,0,0,.5))}
+.ribbon{margin-top:4px;position:relative;padding:12px 64px;background:linear-gradient(180deg,#ffe08a,#f2b02a);color:#9c0309;
+  font-weight:700;font-size:30px;letter-spacing:5px;text-transform:uppercase;box-shadow:0 8px 20px rgba(70,0,0,.35);
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.msg{margin-top:32px;max-width:780px;font-size:27px;line-height:1.6;font-weight:500;color:var(--cream)}
+.msg b{color:var(--gold);font-weight:700}
+.wishes{margin-top:30px;display:flex;gap:18px}
+.wish{width:150px;padding:14px 0 12px;border:1.5px solid rgba(255,214,110,.85);border-radius:12px;background:rgba(120,0,6,.28);
+  font-family:'Playfair Display',serif;font-weight:700;font-size:27px;color:var(--gold);line-height:1.15}
+.thanks{margin-top:26px;font-size:22px;letter-spacing:.5px;color:rgba(255,243,214,.85)}
+</style>
+</head>
+<body>
+<div class="poster">
+  <!-- hoa văn mây nền -->
+  <svg class="pattern" width="1080" height="1350">
+    <defs>
+      <pattern id="cl" width="180" height="120" patternUnits="userSpaceOnUse">
+        <path d="M20 80c0-16 14-26 28-22 4-14 22-20 34-10 10-8 28-2 30 14 14 0 22 14 14 24H24c-6 0-4-6-4-6z" fill="none" stroke="#ffd66e" stroke-width="3"/>
+        <path d="M110 30c0-10 9-16 18-14 3-9 14-12 21-6 7-5 18-1 19 9 9 0 14 9 9 15h-63c-4 0-4-4-4-4z" fill="none" stroke="#ffd66e" stroke-width="2.5"/>
+      </pattern>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#cl)"/>
+  </svg>
+  <div class="frame"></div><div class="frame2"></div>
+
+  <svg class="deco" width="1080" height="1350" id="deco"></svg>
+
+  <div class="content">
+    <img class="logo" src="logo-gold.png" alt="Phi Long">
+    <div class="script">Chúc Mừng</div>
+    <div class="big">NĂM MỚI</div>
+    <div class="year">2027</div>
+    <div class="ribbon">Xuân Đinh Mùi</div>
+    <p class="msg"><b>Phi Long</b> kính chúc Quý khách hàng cùng gia đình<br>một năm mới sức khỏe dồi dào, công việc hanh thông<br>và gặt hái nhiều thành công rực rỡ.</p>
+    <div class="wishes">
+      <div class="wish">An<br>Khang</div><div class="wish">Thịnh<br>Vượng</div><div class="wish">Vạn Sự<br>Như Ý</div><div class="wish">Phát<br>Tài</div>
+    </div>
+    <p class="thanks">Trân trọng cảm ơn Quý khách đã đồng hành cùng Phi Long</p>
+  </div>
+</div>
+
+<script>
+const svg=document.getElementById('deco'),NS='http://www.w3.org/2000/svg';
+let P=svg;function el(t,a,p=P){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+const defs=el('defs',{});
+defs.innerHTML=`
+<radialGradient id="lan" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff5a3c"/><stop offset=".6" stop-color="#d40d14"/><stop offset="1" stop-color="#8a0207"/></radialGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#e5a01c"/></linearGradient>
+<radialGradient id="pet" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".7" stop-color="#ffd23a"/><stop offset="1" stop-color="#f2a900"/></radialGradient>`;
+
+// đèn lồng
+function lantern(x,len,s){
+  const g=el('g',{transform:`translate(${x},0)`});
+  el('line',{x1:0,y1:0,x2:0,y2:len,stroke:'#ffd66e','stroke-width':2.5},g);
+  const t=el('g',{transform:`translate(0,${len}) scale(${s})`},g);
+  el('rect',{x:-26,y:0,width:52,height:16,rx:3,fill:'url(#gd)'},t);
+  el('ellipse',{cx:0,cy:78,rx:66,ry:64,fill:'url(#lan)',stroke:'#7a0106','stroke-width':1.5},t);
+  [-40,-14,14,40].forEach(dx=>el('path',{d:`M${dx*0.55} 16 Q ${dx*1.55} 78 ${dx*0.55} 140`,fill:'none',stroke:'#ffd66e','stroke-opacity':.55,'stroke-width':2},t));
+  el('text',{x:0,y:94,'text-anchor':'middle','font-family':'Playfair Display','font-weight':900,'font-size':44,fill:'#ffd66e'},t).textContent='福';
+  el('rect',{x:-26,y:138,width:52,height:16,rx:3,fill:'url(#gd)'},t);
+  for(let i=-3;i<=3;i++)el('line',{x1:i*5,y1:154,x2:i*6,y2:212,stroke:'#ffd66e','stroke-width':2.2},t);
+  el('rect',{x:-9,y:150,width:18,height:12,rx:3,fill:'#c0110f'},t);
+}
+lantern(150,70,1.05); lantern(250,20,.78); lantern(930,70,1.05); lantern(830,20,.78);
+
+// cành mai
+function flower(x,y,r,rot){
+  const g=el('g',{transform:`translate(${x},${y}) rotate(${rot})`});
+  for(let i=0;i<5;i++)el('ellipse',{cx:0,cy:-r*0.62,rx:r*0.48,ry:r*0.62,fill:'url(#pet)',transform:`rotate(${i*72})`},g);
+  el('circle',{cx:0,cy:0,r:r*0.26,fill:'#e07a00'},g);
+  for(let i=0;i<8;i++){const a=i*45*Math.PI/180;el('circle',{cx:Math.cos(a)*r*0.36,cy:Math.sin(a)*r*0.36,r:r*0.06,fill:'#a33a00'},g)}
+}
+function bud(x,y,r){el('circle',{cx:x,cy:y,r:r,fill:'#ffcf33',stroke:'#e09a00','stroke-width':1})}
+function branch(d,w){el('path',{d,fill:'none',stroke:'#5a2410','stroke-width':w,'stroke-linecap':'round'})}
+
+// góc dưới trái
+P=el('g',{transform:'translate(-20,450) scale(.72)'},svg);
+branch('M-20 1250 C 80 1180 140 1120 250 1100 S 380 1060 430 990',14);
+branch('M150 1150 C 170 1080 150 1030 110 990',8);
+branch('M300 1085 C 340 1110 380 1120 430 1110',7);
+branch('M250 1100 C 270 1040 300 1010 340 990',6);
+[[430,990,30,10],[110,990,26,30],[340,990,22,0],[430,1110,24,20],[250,1100,28,5],[190,1125,22,40],[60,1205,26,15],[370,1035,20,50],[140,1060,18,0]].forEach(f=>flower(...f));
+[[460,970,8],[95,960,7],[460,1100,7],[320,970,6],[30,1220,7],[205,1095,6]].forEach(b=>bud(...b));
+
+// góc dưới phải
+P=el('g',{transform:'translate(300,450) scale(.72)'},svg);
+branch('M1100 1240 C 1000 1190 950 1130 860 1110 S 760 1080 700 1010',14);
+branch('M940 1140 C 930 1080 955 1030 990 995',8);
+branch('M800 1090 C 770 1120 730 1130 690 1120',7);
+[[700,1010,28,15],[990,995,26,35],[690,1120,22,0],[860,1110,28,25],[1030,1195,26,10],[760,1060,20,45],[925,1050,18,5]].forEach(f=>flower(...f));
+[[670,995,8],[1015,970,7],[665,1110,7],[1060,1215,7],[880,1080,6]].forEach(b=>bud(...b));
+
+// đồng xu / lấp lánh
+P=svg;
+function spark(x,y,s){el('path',{d:`M${x} ${y-s} L${x+s*.25} ${y-s*.25} L${x+s} ${y} L${x+s*.25} ${y+s*.25} L${x} ${y+s} L${x-s*.25} ${y+s*.25} L${x-s} ${y} L${x-s*.25} ${y-s*.25}Z`,fill:'#ffe9a6',opacity:.9})}
+[[330,420,14],[760,380,18],[200,640,10],[880,600,13],[150,860,9],[940,820,11],[540,1250,10],[620,90,9],[440,95,7]].forEach(s=>spark(...s));
+</script>
+</body>
+</html>

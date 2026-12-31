@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phan Bình Thế Thiện — Product Manager</title>
+<meta name="description" content="Trang giới thiệu cá nhân của Phan Bình Thế Thiện — Product Manager tại GoMetap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1420; --bg2:#141b2b; --card:#182134; --line:#263348;
+  --ink:#eaf0f8; --mut:#9db0c7; --acc:#3a86ff; --acc2:#17c6a3;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.mut{color:var(--mut)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  background:rgba(15,20,32,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font-weight:800;letter-spacing:.3px}
+nav .links{display:flex;gap:24px;font-size:14.5px}
+nav .links a{color:var(--mut);transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:560px){nav .links{display:none}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 70% at 85% 0%,rgba(58,134,255,.22),transparent 60%),
+             radial-gradient(50% 60% at 0% 100%,rgba(23,198,163,.16),transparent 60%)}
+.hero .inner{position:relative;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.avatar{width:120px;height:120px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#fff;
+  box-shadow:0 10px 30px rgba(58,134,255,.35)}
+.hero h1{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.5px}
+.hero .role{color:var(--acc2);font-weight:600;margin-top:6px;font-size:18px}
+.hero .tag{color:var(--mut);margin-top:12px;max-width:560px;font-size:16.5px}
+.loc{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;color:var(--mut)}
+.cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--acc);color:#fff}
+.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.hero h1{font-size:30px}.avatar{width:92px;height:92px;font-size:34px}}
+
+/* SECTION */
+section{padding:48px 0}
+.eyebrow{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:26px;font-weight:800;margin:8px 0 20px;letter-spacing:-.3px}
+.about p{color:#c7d4e4;font-size:16.5px;max-width:720px}
+.about p+p{margin-top:14px}
+
+/* SKILLS */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);color:#cdd9e8;
+  padding:8px 14px;border-radius:30px;font-size:14px}
+
+/* PROJECTS */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .18s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#38507a}
+.card .k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc2)}
+.card h3{font-size:19px;font-weight:700;margin:8px 0 8px}
+.card p{color:var(--mut);font-size:14.5px}
+.card .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.tag-sm{font-size:12px;color:#9fb3cc;background:#101a2b;border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+
+/* HIGHLIGHTS */
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:700px){.hl{grid-template-columns:1fr}}
+.hl .item{background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+.hl .num{font-size:22px;font-weight:800;color:var(--acc)}
+.hl .lb{color:var(--mut);font-size:14px;margin-top:4px}
+
+/* CONTACT */
+.contact{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center}
+.contact h2{margin-bottom:8px}
+.contact p{color:var(--mut);max-width:520px;margin:0 auto 22px}
+.social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:30px 0 40px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+
+/* chú thích chỗ cần sửa — xóa class .edit khi xong */
+.edit{outline:1px dashed #d9a441;outline-offset:3px}
+.note{display:inline-block;background:#3a2a12;color:#f0d9a8;font-size:12px;padding:2px 8px;border-radius:6px;margin-left:6px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">Thế Thiện</div>
+  <div class="links">
+    <a href="#about">Về mình</a>
+    <a href="#work">Dự án</a>
+    <a href="#contact">Liên hệ</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap inner">
+  <div class="avatar">TT</div>
+  <div>
+    <h1>Phan Bình Thế Thiện</h1>
+    <div class="role">Product Manager</div>
+    <p class="tag edit">Mình xây dựng sản phẩm số giúp kết nối người dùng với những trải nghiệm thực tế — từ ý tưởng, nghiên cứu người dùng đến khi sản phẩm ra mắt. <span class="note">sửa câu giới thiệu theo ý bạn</span></p>
+    <div class="loc">📍 TP. Hồ Chí Minh, Việt Nam</div>
+    <div class="cta">
+      <a class="btn p" href="#contact">Liên hệ với mình</a>
+      <a class="btn s" href="#work">Xem dự án →</a>
+    </div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+  <section id="about" class="about">
+    <div class="eyebrow">Về mình</div>
+    <h2>Xin chào 👋</h2>
+    <p class="edit">Mình là Thế Thiện, Product Manager tại <b>GoMetap</b> — nơi mình cùng đội ngũ xây dựng các sản phẩm công nghệ cho doanh nghiệp địa phương và người dùng tại Việt Nam. <span class="note">viết lại đoạn này bằng giọng của bạn</span></p>
+    <p class="edit">Công việc của mình xoay quanh việc tìm hiểu nhu cầu thật của người dùng, biến nó thành sản phẩm, và làm việc cùng đội kỹ thuật – thiết kế – kinh doanh để đưa sản phẩm tới tay người dùng. Mình quan tâm đến trải nghiệm, dữ liệu và những sản phẩm tạo ra giá trị thật.</p>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Lĩnh vực</div>
+    <h2>Mình làm gì</h2>
+    <div class="chips edit">
+      <span class="chip">Quản lý sản phẩm</span>
+      <span class="chip">Nghiên cứu người dùng</span>
+      <span class="chip">Thiết kế trải nghiệm (UX)</span>
+      <span class="chip">Phân tích dữ liệu</span>
+      <span class="chip">Lập roadmap</span>
+      <span class="chip">Quản lý dự án</span>
+      <span class="chip">Làm việc với đội kỹ thuật</span>
+      <span class="chip">Go-to-market</span>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">Dự án</div>
+    <h2>Một số sản phẩm mình tham gia</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="k">Sản phẩm · GoMetap</div>
+        <h3>HCMGo</h3>
+        <p>Trò chơi khám phá thành phố, xác thực theo vị trí — đưa khách mới đến các cửa hàng đối tác và chuyển họ thành thành viên.</p>
+        <div class="meta"><span class="tag-sm">Mobile app</span><span class="tag-sm">Gamification</span><span class="tag-sm">O2O</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Sản phẩm · GoMetap</div>
+        <h3>GoMetap Wallet</h3>
+        <p>Ví thành viên số cho doanh nghiệp địa phương: khách gom voucher và điểm thưởng của nhiều cửa hàng trong một app.</p>
+        <div class="meta"><span class="tag-sm">Loyalty</span><span class="tag-sm">POS & B2B</span><span class="tag-sm">AI insights</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="eyebrow">Dấu ấn</div>
+    <h2>Cùng đội ngũ GoMetap</h2>
+    <div class="hl">
+      <div class="item"><div class="num">Top 100</div><div class="lb">Startup Wheel 2026 (Bảng Việt Nam)</div></div>
+      <div class="item"><div class="num">Top 20</div><div class="lb">Vietnam AI Stars 2026</div></div>
+      <div class="item"><div class="num">UII–UEH</div><div class="lb">Ươm tạo khởi nghiệp</div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="eyebrow">Liên hệ</div>
+      <h2>Kết nối với mình</h2>
+      <p>Bạn muốn trao đổi về sản phẩm, hợp tác hay chỉ cà phê chém gió? Cứ nhắn mình.</p>
+      <div class="social edit">
+        <a class="btn p" href="mailto:thien@gometap.com">✉️ Email</a>
+        <a class="btn s" href="#">💬 Zalo <span class="note">thêm link</span></a>
+        <a class="btn s" href="#">in LinkedIn <span class="note">thêm link</span></a>
+        <a class="btn s" href="#">f Facebook <span class="note">thêm link</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="y"></span> Phan Bình Thế Thiện · thethien-leo.id.vn</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

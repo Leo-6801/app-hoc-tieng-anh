@@ -1,0 +1,54 @@
+name: Zalo Agent APK
+
+on:
+  push:
+    paths:
+      - "zalo-agent/**"
+      - ".github/workflows/zalo-agent.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zalo-agent
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Đặt tên file
+        run: cp app/build/outputs/apk/release/app-release.apk "ZaloAgent-v0.1.${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZaloAgent-v0.1.${{ github.run_number }}
+          path: zalo-agent/ZaloAgent-v0.1.${{ github.run_number }}.apk
+
+      - name: Tạo bản phát hành để tải APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zalo-agent-v0.1.${{ github.run_number }}
+          name: Zalo Agent v0.1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: zalo-agent/ZaloAgent-v0.1.${{ github.run_number }}.apk
+          body: |
+            Bản build tự động của Zalo Agent — app giám sát hội thoại Zalo trên MÁY CÔNG TY.
+            Chỉ dùng khi nhân viên đã được thông báo và đồng ý bằng văn bản (Nghị định 13).
+            Cài trên từng máy công ty, mở app và làm theo 3 bước cấu hình.
+            Hướng dẫn: zalo-agent/README.md
